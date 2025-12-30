@@ -1,0 +1,63 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-8">
+        <img src="{{ recipe.image_url or 'https://via.placeholder.com/800x400?text=No+Image' }}"
+            class="img-fluid rounded mb-4 w-100" style="max-height: 400px; object-fit: cover;">
+
+        <div class="d-flex justify-content-between align-items-center">
+            <h1>{{ recipe.name }}</h1>
+            {% if session.get('role') == 'admin' %}
+            <div>
+                <a href="{{ url_for('recipes.edit_recipe', recipe_id=recipe.recipe_id) }}"
+                    class="btn btn-warning">Edit</a>
+                <form action="{{ url_for('recipes.delete_recipe', recipe_id=recipe.recipe_id) }}" method="POST"
+                    class="d-inline">
+                    <button type="submit" class="btn btn-danger"
+                        onclick="return confirm('Delete this recipe?')">Delete</button>
+                </form>
+            </div>
+            {% endif %}
+        </div>
+
+        <p class="lead">{{ recipe.description }}</p>
+
+        <div class="row mb-4 text-center">
+            <div class="col-4 border-end">
+                <div class="h4">{{ recipe.prep_time_minutes }}</div>
+                <div class="text-muted small">Prep Min</div>
+            </div>
+            <div class="col-4 border-end">
+                <div class="h4">{{ recipe.cook_time_minutes }}</div>
+                <div class="text-muted small">Cook Min</div>
+            </div>
+            <div class="col-4">
+                <div class="h4">{{ recipe.servings }}</div>
+                <div class="text-muted small">Servings</div>
+            </div>
+        </div>
+
+        <h3>Ingredients</h3>
+        <ul class="list-group mb-4">
+            {% for ri in recipe.ingredients %}
+            <li class="list-group-item d-flex justify-content-between align-items-center">
+                {{ ri.ingredient.name }}
+                <span class="badge bg-secondary rounded-pill">{{ ri.quantity }} {{ ri.unit }}</span>
+            </li>
+            {% endfor %}
+        </ul>
+
+        <h3>Instructions</h3>
+        <div class="card">
+            <div class="card-body">
+                <p style="white-space: pre-line;">{{ recipe.instructions }}</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <!-- Sidebar content could go here -->
+    </div>
+</div>
+{% endblock %}

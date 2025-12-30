@@ -1,0 +1,101 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="mb-5">
+    <h1 class="display-5 fw-bold mb-2">Welcome back, {{ user.username }}!</h1>
+    <p class="text-muted">Here's what's cooking in your kitchen.</p>
+</div>
+
+<!-- Recommendations For You -->
+<div class="mb-5">
+    <div class="section-header">
+        <h3><i class="fas fa-magic text-primary me-2"></i> Recommendations For You</h3>
+        <span class="badge bg-surface-2 text-muted">Generated based on your searches</span>
+    </div>
+
+    <div class="scroll-container">
+        {% for recipe in personalized_recommendations %}
+        <div class="scroll-item">
+            <div class="card-modern">
+                <div class="card-img-container">
+                    <img src="{{ recipe.image_url or 'https://source.unsplash.com/800x600/?food' }}"
+                        class="card-img-top" alt="{{ recipe.name }}">
+                </div>
+                <div class="card-body">
+                    <h5 class="card-title h6">{{ recipe.name }}</h5>
+                    <div class="d-flex justify-content-between align-items-center mt-auto">
+                        <small class="text-muted">{{ recipe.prep_time_minutes + recipe.cook_time_minutes }}m</small>
+                        <a href="{{ url_for('recipes.view_recipe', recipe_id=recipe.recipe_id) }}"
+                            class="btn btn-sm btn-outline-modern">View</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        {% else %}
+        <div class="col-12">
+            <p class="text-muted">Start searching for recipes to get personalized suggestions!</p>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+
+<!-- Cook Based On The Pantry -->
+<div class="mb-5">
+    <div class="section-header">
+        <h3><i class="fas fa-shopping-basket text-secondary me-2"></i> Cook Based On The Pantry</h3>
+        <a href="{{ url_for('pantry.list_pantry') }}" class="btn btn-sm btn-outline-secondary">Manage Pantry</a>
+    </div>
+
+    <div class="scroll-container">
+        {% for recipe in pantry_recommendations %}
+        <div class="scroll-item">
+            <div class="card-modern">
+                <div class="card-img-container">
+                    <img src="{{ recipe.image_url or 'https://source.unsplash.com/800x600/?food' }}"
+                        class="card-img-top" alt="{{ recipe.name }}">
+                    <div class="position-absolute top-0 end-0 m-2">
+                        <span class="badge bg-success">Match</span>
+                    </div>
+                </div>
+                <div class="card-body">
+                    <h5 class="card-title h6">{{ recipe.name }}</h5>
+                    <div class="d-flex justify-content-between align-items-center mt-auto">
+                        <small class="text-muted">{{ recipe.prep_time_minutes + recipe.cook_time_minutes }}m</small>
+                        <a href="{{ url_for('recipes.view_recipe', recipe_id=recipe.recipe_id) }}"
+                            class="btn btn-sm btn-modern">View</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        {% else %}
+        <div class="col-12">
+            <div class="glass-panel p-4 text-center">
+                <p class="mb-3">Add ingredients to your pantry to get matched recipes.</p>
+                <a href="{{ url_for('pantry.list_pantry') }}" class="btn btn-primary">Update Pantry</a>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+
+<!-- Recent Meal Plans -->
+<div class="mb-5">
+    <h3><i class="fas fa-calendar-alt text-warning me-2"></i> Recent Meal Plans</h3>
+    <div class="row g-4 mt-2">
+        {% for plan in recent_plans %}
+        <div class="col-md-4">
+            <div class="glass-panel h-100">
+                <h5>{{ plan.plan_name }}</h5>
+                <p class="text-muted small">{{ plan.start_date.strftime('%b %d') }} - {{ plan.end_date.strftime('%b %d')
+                    }}</p>
+                <a href="#" class="btn btn-sm btn-outline-light w-100 mt-3">View Plan</a>
+            </div>
+        </div>
+        {% else %}
+        <div class="col-12">
+            <p class="text-muted">No meal plans yet.</p>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

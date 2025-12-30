@@ -1,0 +1,19 @@
+# Python
+__pycache__/
+*.pyc
+
+# Database
+instance/
+*.db
+*.sqlite3
+
+# Environment Variables (Sensitive Data)
+.env
+
+# Virtual Environment
+venv/
+env/
+
+# Editor
+.vscode/
+.idea/

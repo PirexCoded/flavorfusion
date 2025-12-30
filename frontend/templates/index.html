@@ -1,0 +1,82 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="row align-items-center min-vh-75 py-5">
+    <div class="col-lg-6">
+        <h1 class="display-3 fw-bold mb-4">
+            Cook Smarter,<br>
+            <span class="text-gradient">Eat Better.</span>
+        </h1>
+        <p class="lead text-muted mb-5">
+            Flavor Fusion is your intelligent kitchen companion.
+            Discover recipes, manage your pantry, and get AI-powered meal suggestions tailored just for you.
+        </p>
+        <div class="d-flex gap-3">
+            <a href="{{ url_for('recipes.list_recipes') }}" class="btn btn-modern btn-lg">
+                <i class="fas fa-search"></i> Browse Recipes
+            </a>
+            {% if not session.get('user_id') %}
+            <a href="{{ url_for('auth.register') }}" class="btn btn-outline-modern btn-lg">
+                Join Now
+            </a>
+            {% else %}
+            <a href="{{ url_for('user.dashboard') }}" class="btn btn-outline-modern btn-lg">
+                Go to Dashboard
+            </a>
+            {% endif %}
+        </div>
+
+        <div class="mt-5 d-flex gap-4 text-muted small">
+            <div><i class="fas fa-check text-primary me-2"></i>Smart Pantry</div>
+            <div><i class="fas fa-check text-primary me-2"></i>AI Suggestions</div>
+            <div><i class="fas fa-check text-primary me-2"></i>Meal Planning</div>
+        </div>
+    </div>
+    <div class="col-lg-6 d-none d-lg-block">
+        <div class="position-relative">
+            <div class="glass-panel p-2" style="transform: rotate(-5deg); z-index: 1;">
+                <img src="https://images.unsplash.com/photo-1547592166-23acbe3a624b?auto=format&fit=crop&w=800&q=80"
+                    class="img-fluid rounded-3 shadow-lg" alt="Food">
+            </div>
+            <div class="glass-panel p-2 position-absolute top-50 start-50 translate-middle"
+                style="transform: rotate(5deg); z-index: 0; opacity: 0.5; width: 100%;">
+                <img src="https://images.unsplash.com/photo-1512058564366-18510be2db19?auto=format&fit=crop&w=800&q=80"
+                    class="img-fluid rounded-3" alt="Food">
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Features Section -->
+<div class="row g-4 py-5 mt-5">
+    <div class="col-md-4">
+        <div class="glass-panel h-100 p-4 text-center">
+            <div class="mb-3">
+                <i class="fas fa-robot fa-3x text-primary"></i>
+            </div>
+            <h3>AI Powered</h3>
+            <p class="text-muted">Get recipe suggestions based on what you have in your pantry and your taste
+                preferences.</p>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="glass-panel h-100 p-4 text-center">
+            <div class="mb-3">
+                <i class="fas fa-carrot fa-3x text-secondary"></i>
+            </div>
+            <h3>Pantry Tracker</h3>
+            <p class="text-muted">Keep track of your ingredients and reduce food waste by cooking what you already have.
+            </p>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="glass-panel h-100 p-4 text-center">
+            <div class="mb-3">
+                <i class="fas fa-calendar-week fa-3x text-warning"></i>
+            </div>
+            <h3>Meal Planning</h3>
+            <p class="text-muted">Plan your weekly meals effortlessly and generate shopping lists automatically.</p>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h2>Create Meal Plan</h2>
+<form method="POST">
+    <div class="mb-3">
+        <label class="form-label">Plan Name</label>
+        <input type="text" name="plan_name" class="form-control" placeholder="e.g., Week of Oct 23" required>
+    </div>
+    <div class="row">
+        <div class="col-md-6 mb-3">
+            <label class="form-label">Start Date</label>
+            <input type="date" name="start_date" class="form-control" required>
+        </div>
+        <div class="col-md-6 mb-3">
+            <label class="form-label">End Date</label>
+            <input type="date" name="end_date" class="form-control" required>
+        </div>
+    </div>
+    <button type="submit" class="btn btn-primary">Create Plan</button>
+</form>
+{% endblock %}

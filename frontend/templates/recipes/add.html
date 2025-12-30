@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h2>Add New Recipe</h2>
+<form method="POST">
+    <div class="mb-3">
+        <label class="form-label">Recipe Name</label>
+        <input type="text" name="name" class="form-control" required>
+    </div>
+    <div class="mb-3">
+        <label class="form-label">Description</label>
+        <textarea name="description" class="form-control" rows="2"></textarea>
+    </div>
+    <div class="row">
+        <div class="col-md-4 mb-3">
+            <label class="form-label">Prep Time (min)</label>
+            <input type="number" name="prep_time" class="form-control">
+        </div>
+        <div class="col-md-4 mb-3">
+            <label class="form-label">Cook Time (min)</label>
+            <input type="number" name="cook_time" class="form-control">
+        </div>
+        <div class="col-md-4 mb-3">
+            <label class="form-label">Servings</label>
+            <input type="number" name="servings" class="form-control">
+        </div>
+    </div>
+    <div class="mb-3">
+        <label class="form-label">Image URL</label>
+        <input type="url" name="image_url" class="form-control">
+    </div>
+    <div class="mb-3">
+        <label class="form-label">Ingredients (One per line: Name:Quantity:Unit)</label>
+        <textarea name="ingredients_text" class="form-control" rows="5"
+            placeholder="Flour:2:cups&#10;Sugar:1:cup"></textarea>
+    </div>
+    <div class="mb-3">
+        <label class="form-label">Instructions</label>
+        <textarea name="instructions" class="form-control" rows="5"></textarea>
+    </div>
+    <button type="submit" class="btn btn-primary">Save Recipe</button>
+</form>
+{% endblock %}

@@ -1,0 +1,85 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h2>{{ plan.plan_name }}</h2>
+    <a href="{{ url_for('meal_plans.view_shopping_list', plan_id=plan.meal_plan_id) }}" class="btn btn-success">Generate
+        Shopping List</a>
+</div>
+
+<div class="row">
+    <div class="col-md-8">
+        <div class="card card-modern mb-4">
+            <div class="card-header">Scheduled Meals</div>
+            <div class="card-body">
+                <div class="table-responsive">
+                    <table class="table">
+                        <thead>
+                            <tr>
+                                <th>Date</th>
+                                <th>Meal</th>
+                                <th>Recipe</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for item in plan.recipes|sort(attribute='plan_date') %}
+                            <tr>
+                                <td>{{ item.plan_date }}</td>
+                                <td><span class="badge bg-info text-dark">{{ item.meal_type|capitalize }}</span></td>
+                                <td><a href="{{ url_for('recipes.view_recipe', recipe_id=item.recipe_id) }}">{{
+                                        item.recipe.name }}</a></td>
+                                <td>
+                                    <form
+                                        action="{{ url_for('meal_plans.delete_recipe_from_plan', plan_id=plan.meal_plan_id, mp_recipe_id=item.meal_plan_recipe_id) }}"
+                                        method="POST">
+                                        <button type="submit" class="btn btn-sm btn-outline-danger">&times;</button>
+                                    </form>
+                                </td>
+                            </tr>
+                            {% else %}
+                            <tr>
+                                <td colspan="4">No meals added yet.</td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="card card-modern">
+            <div class="card-header">Add Meal</div>
+            <div class="card-body">
+                <form action="{{ url_for('meal_plans.add_recipe_to_plan', plan_id=plan.meal_plan_id) }}" method="POST">
+                    <div class="mb-3">
+                        <label class="form-label">Date</label>
+                        <input type="date" name="plan_date" class="form-control" min="{{ plan.start_date }}"
+                            max="{{ plan.end_date }}" required>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Meal Type</label>
+                        <select name="meal_type" class="form-select" required>
+                            <option value="breakfast">Breakfast</option>
+                            <option value="lunch">Lunch</option>
+                            <option value="dinner">Dinner</option>
+                            <option value="snack">Snack</option>
+                        </select>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Recipe</label>
+                        <select name="recipe_id" class="form-select" required>
+                            {% for recipe in all_recipes %}
+                            <option value="{{ recipe.recipe_id }}">{{ recipe.name }}</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                    <button type="submit" class="btn btn-primary w-100">Add to Plan</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

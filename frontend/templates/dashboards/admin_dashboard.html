@@ -1,0 +1,93 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h2>Admin Dashboard</h2>
+
+<div class="row mb-4">
+    <div class="col-md-3">
+        <div class="card bg-primary text-white">
+            <div class="card-body">
+                <h3>{{ counts.total_users }}</h3>
+                <p>Total Users</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card bg-success text-white">
+            <div class="card-body">
+                <h3>{{ counts.total_recipes }}</h3>
+                <p>Total Recipes</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card bg-warning text-dark">
+            <div class="card-body">
+                <h3>{{ counts.total_meal_plans }}</h3>
+                <p>Meal Plans</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card bg-info text-white">
+            <div class="card-body">
+                <h3>{{ counts.total_pantry_items }}</h3>
+                <p>Pantry Items</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="card mb-4">
+    <div class="card-header d-flex justify-content-between align-items-center">
+        <span>User Management</span>
+    </div>
+    <div class="card-body">
+        <div class="table-responsive">
+            <table class="table table-striped">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Username</th>
+                        <th>Email</th>
+                        <th>Role</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for user in users %}
+                    <tr>
+                        <form method="POST" action="{{ url_for('admin.edit_user', user_id=user.user_id) }}">
+                            <td>{{ user.user_id }}</td>
+                            <td><input type="text" name="username" value="{{ user.username }}"
+                                    class="form-control form-control-sm"></td>
+                            <td><input type="email" name="email" value="{{ user.email }}"
+                                    class="form-control form-control-sm"></td>
+                            <td>
+                                <select name="role" class="form-select form-select-sm">
+                                    <option value="user" {% if user.role=='user' %}selected{% endif %}>User</option>
+                                    <option value="admin" {% if user.role=='admin' %}selected{% endif %}>Admin</option>
+                                </select>
+                            </td>
+                            <td>
+                                <button type="submit" class="btn btn-sm btn-primary">Save</button>
+                                <button type="submit"
+                                    formaction="{{ url_for('admin.delete_user', user_id=user.user_id) }}"
+                                    class="btn btn-sm btn-danger"
+                                    onclick="return confirm('Are you sure?')">Delete</button>
+                            </td>
+                        </form>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<div class="d-flex gap-2">
+    <a href="{{ url_for('recipes.add_recipe') }}" class="btn btn-success">Add New Recipe</a>
+    <a href="{{ url_for('analytics.view_analytics') }}" class="btn btn-info">View Full Analytics</a>
+    <a href="{{ url_for('admin.generate_report') }}" class="btn btn-secondary">Generate Report</a>
+</div>
+{% endblock %}

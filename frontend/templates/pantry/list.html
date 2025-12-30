@@ -1,0 +1,89 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h2>My Pantry</h2>
+
+<div class="row">
+    <div class="col-md-8">
+        <div class="card mb-4">
+            <div class="card-header">Inventory</div>
+            <div class="card-body">
+                <div class="table-responsive">
+                    <table class="table">
+                        <thead>
+                            <tr>
+                                <th>Ingredient</th>
+                                <th>Quantity</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for item in pantry_items %}
+                            <tr>
+                                <td>{{ item.ingredient.name }}</td>
+                                <td>{{ item.quantity }} {{ item.unit }}</td>
+                                <td>
+                                    <form action="{{ url_for('pantry.delete_item', item_id=item.pantry_item_id) }}"
+                                        method="POST">
+                                        <button type="submit" class="btn btn-sm btn-outline-danger">Remove</button>
+                                    </form>
+                                </td>
+                            </tr>
+                            {% else %}
+                            <tr>
+                                <td colspan="3">Pantry is empty.</td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-header">Add Item</div>
+            <div class="card-body">
+                <form action="{{ url_for('pantry.add_item') }}" method="POST" class="row g-3">
+                    <div class="col-md-4">
+                        <input type="text" name="ingredient_name" class="form-control" placeholder="Ingredient Name"
+                            list="ingredientsList" required>
+                        <datalist id="ingredientsList">
+                            {% for ing in all_ingredients %}
+                            <option value="{{ ing.name }}">
+                                {% endfor %}
+                        </datalist>
+                    </div>
+                    <div class="col-md-3">
+                        <input type="number" name="quantity" class="form-control" placeholder="Qty" step="0.1" required>
+                    </div>
+                    <div class="col-md-3">
+                        <input type="text" name="unit" class="form-control" placeholder="Unit" required>
+                    </div>
+                    <div class="col-md-2">
+                        <button type="submit" class="btn btn-primary w-100">Add</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="card bg-light">
+            <div class="card-header">What to Cook?</div>
+            <div class="card-body">
+                <p>Based on your pantry:</p>
+                <div class="list-group">
+                    {% for recipe in suggestions %}
+                    <a href="{{ url_for('recipes.view_recipe', recipe_id=recipe.recipe_id) }}"
+                        class="list-group-item list-group-item-action">
+                        {{ recipe.name }}
+                    </a>
+                    {% else %}
+                    <div class="list-group-item">Add more items to get better suggestions!</div>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
